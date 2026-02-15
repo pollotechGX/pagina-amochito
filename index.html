@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Para mi Sbeidy 💗 - Nuestras Fotos</title>
+    <style>
+        /* RESET Y ESTILOS BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffefef 0%, #ffdbdb 25%, #ffc9c9 50%, #ffdbdb 75%, #ffefef 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+            padding: 10px;
+        }
+
+        /* Fondo decorativo super romántico */
+        .fondo-amor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Corazones flotantes */
+        .corazon-bg {
+            position: absolute;
+            color: rgba(255, 140, 140, 0.2);
+            font-size: clamp(1rem, 5vw, 3rem);
+            animation: flotarCorazon 20s infinite linear;
+        }
+
+        @keyframes flotarCorazon {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-20vh) rotate(360deg); }
+        }
+
+        /* Estrellitas brillantes */
+        .estrella-bg {
+            position: absolute;
+            color: rgba(255, 215, 215, 0.3);
+            font-size: clamp(0.8rem, 3vw, 1.5rem);
+            animation: brillar 3s infinite ease-in-out;
+        }
+
+        @keyframes brillar {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        /* Flores decorativas */
+        .flor-bg {
+            position: absolute;
+            opacity: 0.15;
+            font-size: clamp(1.5rem, 6vw, 3rem);
+            animation: mecer 6s infinite ease-in-out;
+            transform-origin: center;
+        }
+
+        @keyframes mecer {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Nubes de amor */
+        .nube-bg {
+            position: absolute;
+            white-space: nowrap;
+            font-size: clamp(1rem, 4vw, 2rem);
+            color: rgba(255, 160, 160, 0.15);
+            animation: deslizarNube 40s infinite linear;
+        }
+
+        @keyframes deslizarNube {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100vw); }
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 250, 250, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 40px 40px 30px 30px;
+            padding: 25px 15px;
+            box-shadow: 
+                0 20px 40px rgba(255, 150, 150, 0.3),
+                inset 0 0 30px rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* HEADER ROMÁNTICO */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: clamp(2.2rem, 10vw, 3.5rem);
+            color: #ff6b8b;
+            text-shadow: 
+                2px 2px 0 white,
+                4px 4px 0 #ffb6c1;
+            font-family: 'Brush Script MT', cursive, sans-serif;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            padding: 0 5px;
+        }
+
+        .contador {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            padding: 12px 30px;
+            border-radius: 100px;
+            margin: 15px 0;
+            font-size: 1.4rem;
+            color: #ff5f7c;
+            font-weight: 600;
+            border: 2px solid white;
+            box-shadow: 0 5px 15px rgba(255, 100, 100, 0.2);
+        }
+
+        /* APODOS */
+        .apodos-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0 30px;
+        }
+
+        .apodo {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            color: #ff5f7c;
+            font-weight: 500;
+            border: 2px solid white;
+            box-shadow: 0 5px 15px rgba(255, 100, 100, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            flex: 0 1 auto;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .apodo:active {
+            transform: scale(0.95);
+            background: white;
+        }
+
+        /* MENSAJE PRINCIPAL */
+        .mensaje-central {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            padding: 25px 15px;
+            border-radius: 30px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px dashed #ffa5b9;
+        }
+
+        .mensaje-central p {
+            font-size: 1.6rem;
+            color: #ff5f7c;
+            font-family: 'Brush Script MT', cursive;
+            line-height: 1.4;
+            animation: latido 3s infinite;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* GALERÍA DE FOTOS */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 30px 0;
+            padding: 5px;
+        }
+
+        .foto-item {
+            aspect-ratio: 1 / 1;
+            background: #ffb6c1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(255, 100, 100, 0.2);
+            border: 3px solid white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            animation: aparecer 0.5s ease backwards;
+        }
+
+        .foto-item::before {
+            content: '💗';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: white;
+            text-shadow: 0 0 20px #ff3b6f;
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .foto-item:active::before {
+            opacity: 1;
+        }
+
+        .foto-item:active {
+            transform: scale(0.95);
+        }
+
+        .foto-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .foto-item:active img {
+            transform: scale(1.1);
+        }
+
+        /* MENSAJES FLOTANTES */
+        .burbujas-container {
+            position: relative;
+            height: 250px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .burbuja {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 8px 16px;
+            border-radius: 100px 100px 100px 20px;
+            font-size: 0.9rem;
+            color: #ff5f7c;
+            border: 2px solid white;
+            box-shadow: 0 5px 15px rgba(255, 100, 100, 0.2);
+            animation: flotar 12s infinite ease-in-out;
+            white-space: nowrap;
+            max-width: 90%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .burbuja:active {
+            transform: scale(1.1) !important;
+            background: white;
+            z-index: 100;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(10px, -15px); }
+            50% { transform: translate(-5px, -20px); }
+            75% { transform: translate(15px, -10px); }
+        }
+
+        /* INDICADOR DE CARGA */
+        .cargando {
+            text-align: center;
+            padding: 40px;
+            color: #ff6b8b;
+            font-size: 1.2rem;
+            grid-column: 1 / -1;
+        }
+
+        /* BOTÓN DE MÚSICA */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 4px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #ff5f7c;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 100, 100, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .music-btn:active {
+            transform: scale(0.9);
+        }
+
+        .music-btn.activo {
+            background: #ffb6c1;
+            color: white;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px 0 10px;
+            border-top: 2px dashed #ffb6c1;
+        }
+
+        .footer p {
+            font-size: 1.3rem;
+            color: #ff6b8b;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .corazones-footer {
+            font-size: 2rem;
+            letter-spacing: 10px;
+            animation: latidoRapido 1.5s infinite;
+        }
+
+        @keyframes latidoRapido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* AJUSTES PARA PANTALLAS MUY PEQUEÑAS */
+        @media (max-width: 380px) {
+            .galeria {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .apodo {
+                font-size: 1rem;
+                padding: 10px 15px;
+            }
+            
+            .mensaje-central p {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FONDO DECORATIVO -->
+    <div class="fondo-amor" id="fondoDecorado"></div>
+
+    <!-- AUDIO -->
+    <audio id="musica" loop preload="auto">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- BOTÓN MÚSICA -->
+    <div class="music-btn" id="btnMusica" onclick="toggleMusica()">🎵</div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container">
+        
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Mi amochitoo 💗</h1>
+            <div class="contador" id="contadorFotos">Cargando tus fotos...</div>
+        </div>
+
+        <!-- APODOS -->
+        <div class="apodos-grid">
+            <div class="apodo" onclick="crearExplosion(event)">🌸 Amochito</div>
+            <div class="apodo" onclick="crearExplosion(event)">🐦 Cucurrucucú</div>
+            <div class="apodo" onclick="crearExplosion(event)">🥚 Ovulona</div>
+            <div class="apodo" onclick="crearExplosion(event)">💖 Mi vida</div>
+        </div>
+
+        <!-- MENSAJE CENTRAL -->
+        <div class="mensaje-central" onclick="crearCorazones()">
+            <p>Mi niña hemosha, cada fotito que he tomado guarda un recuerdito de nuestro amor 💕</p>
+        </div>
+
+        <!-- GALERÍA DE FOTOS -->
+        <div class="galeria" id="galeria">
+            <div class="cargando">✨ Buscando tus fotos ✨</div>
+        </div>
+
+        <!-- BURBUJAS DE AMOR FLOTANTES -->
+        <div class="burbujas-container">
+            <div class="burbuja" style="top: 10px; left: 5%;">Eres mi sueño 💭</div>
+            <div class="burbuja" style="top: 40px; right: 10%; animation-delay: 2s;">Daria todo por un besito tuyo 💭</div>
+            <div class="burbuja" style="bottom: 30px; left: 15%; animation-delay: 4s;">Tu sonrisa ilumina mi vida ✨</div>
+            <div class="burbuja" style="top: 80px; left: 30%; animation-delay: 1s;">Contigo todo me es facil 🌹</div>
+            <div class="burbuja" style="bottom: 50px; right: 20%; animation-delay: 3s;">Te amo musho musho mi vida 💗</div>
+            <div class="burbuja" style="top: 150px; left: 45%; animation-delay: 5s;">Mi yupi es tuyo 💝</div>
+            <div class="burbuja" style="top: 200px; right: 15%; animation-delay: 2.5s;">Primer 14 juntitosh 👫</div>
+            <div class="burbuja" style="bottom: 80px; left: 35%; animation-delay: 4.5s;">Eres la mejor mi amor 🌺</div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>Te amo con todo mi corazón</p>
+            <div class="corazones-footer">💗 💖 💕</div>
+        </div>
+    </div>
+
+    <script>
+        // ===== VARIABLES GLOBALES =====
+        const audio = document.getElementById('musica');
+        const btnMusica = document.getElementById('btnMusica');
+        let musicaActiva = false;
+
+        // ===== LISTA COMPLETA DE TUS FOTOS =====
+        const listaDeFotos = [
+            // Fotos del listado
+            "56745674567.jpeg",
+            "87659.jpeg",
+            "12341346.jpeg",
+            "2351465.jpeg",
+            "4756866429.jpeg",
+            "53456w346566.jpeg",
+            "3456.jpeg",
+            "1345865.jpeg",
+            "23462.jpeg",
+            "WhatsApp Image 2026-02-13 at 2.44.12 PM.jpg",
+            "6767585678.jpeg",
+            "123561.jpeg",
+            "234523456.jpeg",
+            "34563546745.jpeg",
+            "1234513461.jpeg",
+            "2345.jpeg",
+            "235674.jpeg",
+            "34568.jpeg",
+            "456.jpeg",
+            
+            // La semana pasada
+            "WhatsApp Image 2026-02-13 at 2.41.48 PM.jpg",
+            "WhatsApp Image 2026-02-13 at 2.41.47 PM.jpg",
+            "WhatsApp Image 2026-02-13 at 2.41.46 PM.jpg",
+            
+            // El mes pasado (DSC)
+            "DSC00246.JPG",
+            "DSC00232.JPG",
+            "DSCF7132.JPG",
+            "DSCF7126.JPG",
+            "DSCF7001.JPG",
+            "DSCF6983.JPG",
+            "DSC00245.JPG",
+            "DSC00231.JPG",
+            "DSCF7135.JPG",
+            "DSCF7043.JPG",
+            "DSCF6999.JPG",
+            "DSCF6981.JPG",
+            "DSC00237.JPG",
+            "DSCF7200.JPG",
+            "DSCF7127.JPG",
+            "DSCF7039.JPG",
+            "DSCF6988.JPG",
+            "DSCF6679.JPG",
+            
+            // El archivo HTML (lo excluimos explícitamente)
+            // "deepseek_html_20260215_980e97 (1).html" - NO es imagen
+        ];
+
+        // ===== GENERAR FONDO DECORATIVO =====
+        function generarFondo() {
+            const fondo = document.getElementById('fondoDecorado');
+            
+            // 30 corazones flotantes
+            for (let i = 0; i < 30; i++) {
+                const elem = document.createElement('div');
+                elem.className = 'corazon-bg';
+                elem.innerHTML = ['💗', '💖', '💕', '💞', '💓'][Math.floor(Math.random() * 5)];
+                elem.style.left = Math.random() * 100 + '%';
+                elem.style.animationDelay = Math.random() * 15 + 's';
+                elem.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                elem.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                fondo.appendChild(elem);
+            }
+            
+            // 20 estrellas
+            for (let i = 0; i < 20; i++) {
+                const elem = document.createElement('div');
+                elem.className = 'estrella-bg';
+                elem.innerHTML = ['✨', '⭐', '🌟'][Math.floor(Math.random() * 3)];
+                elem.style.left = Math.random() * 100 + '%';
+                elem.style.top = Math.random() * 100 + '%';
+                elem.style.animationDelay = Math.random() * 3 + 's';
+                fondo.appendChild(elem);
+            }
+            
+            // 15 flores
+            for (let i = 0; i < 15; i++) {
+                const elem = document.createElement('div');
+                elem.className = 'flor-bg';
+                elem.innerHTML = ['🌸', '🌺', '🌹', '🌷'][Math.floor(Math.random() * 4)];
+                elem.style.left = Math.random() * 100 + '%';
+                elem.style.bottom = Math.random() * 100 + '%';
+                elem.style.animationDelay = Math.random() * 3 + 's';
+                fondo.appendChild(elem);
+            }
+            
+            // 5 nubes de corazones
+            for (let i = 0; i < 5; i++) {
+                const elem = document.createElement('div');
+                elem.className = 'nube-bg';
+                let nube = '';
+                for (let j = 0; j < 20; j++) {
+                    nube += ['💗', '💖', '💕'][Math.floor(Math.random() * 3)];
+                }
+                elem.innerHTML = nube;
+                elem.style.top = Math.random() * 100 + '%';
+                elem.style.animationDelay = Math.random() * 20 + 's';
+                fondo.appendChild(elem);
+            }
+        }
+
+        // ===== VERIFICAR Y CARGAR FOTOS =====
+        async function cargarFotos() {
+            const galeria = document.getElementById('galeria');
+            const contador = document.getElementById('contadorFotos');
+            
+            // Limpiar galería
+            galeria.innerHTML = '';
+            
+            let fotosCargadas = 0;
+            
+            // Mezclar las fotos para orden aleatorio
+            const fotosMezcladas = [...listaDeFotos].sort(() => Math.random() - 0.5);
+            
+            // Mostrar indicador de carga
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'cargando';
+            loadingDiv.textContent = '✨ Cargando tus recuerdos ✨';
+            galeria.appendChild(loadingDiv);
+            
+            // Intentar cargar cada foto
+            for (let nombreFoto of fotosMezcladas) {
+                // Saltar archivos que no sean imágenes (como el HTML)
+                if (nombreFoto.includes('.html') || nombreFoto.includes('.htm')) continue;
+                
+                const ruta = `./${nombreFoto}`;
+                
+                try {
+                    const existe = await verificarImagen(ruta);
+                    if (existe) {
+                        fotosCargadas++;
+                        agregarFoto(ruta, fotosCargadas);
+                    }
+                } catch (e) {
+                    // No existe, continuar
+                    console.log(`No se encontró: ${nombreFoto}`);
+                }
+            }
+            
+            // Quitar indicador de carga
+            if (galeria.contains(loadingDiv)) {
+                galeria.removeChild(loadingDiv);
+            }
+            
+            // Si no se cargó ninguna foto, mostrar mensaje
+            if (fotosCargadas === 0) {
+                galeria.innerHTML = '<div class="cargando">💕 No se encontraron fotos 💕</div>';
+                contador.textContent = '0 fotos :(';
+            } else {
+                contador.textContent = `${fotosCargadas} fotos 💕`;
+            }
+        }
+
+        // Verificar si una imagen existe
+        function verificarImagen(src) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(true);
+                img.onerror = () => resolve(false);
+                img.src = src;
+            });
+        }
+
+        // Agregar una foto a la galería
+        function agregarFoto(ruta, index) {
+            const galeria = document.getElementById('galeria');
+            
+            const fotoDiv = document.createElement('div');
+            fotoDiv.className = 'foto-item';
+            fotoDiv.style.animationDelay = (index * 0.01) + 's';
+            
+            const img = document.createElement('img');
+            img.src = ruta;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.onerror = function() {
+                // Si la imagen falla, ocultamos el contenedor
+                fotoDiv.style.display = 'none';
+            };
+            
+            fotoDiv.appendChild(img);
+            
+            fotoDiv.addEventListener('click', function(e) {
+                e.stopPropagation();
+                crearMiniExplosion(e);
+                if (navigator.vibrate) navigator.vibrate(50);
+            });
+            
+            galeria.appendChild(fotoDiv);
+        }
+
+        // ===== CREAR EXPLOSIÓN DE CORAZONES =====
+        function crearExplosion(event) {
+            const x = event.clientX || event.touches?.[0]?.clientX || window.innerWidth / 2;
+            const y = event.clientY || event.touches?.[0]?.clientY || window.innerHeight / 2;
+            
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const corazon = document.createElement('div');
+                    corazon.innerHTML = ['💗', '💖', '💕', '💞', '💓'][Math.floor(Math.random() * 5)];
+                    corazon.style.position = 'fixed';
+                    corazon.style.left = (x + (Math.random() - 0.5) * 200) + 'px';
+                    corazon.style.top = (y + (Math.random() - 0.5) * 200) + 'px';
+                    corazon.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                    corazon.style.color = ['#ff8da1', '#ffb6c1', '#ff9eb5'][Math.floor(Math.random() * 3)];
+                    corazon.style.pointerEvents = 'none';
+                    corazon.style.zIndex = '9999';
+                    corazon.style.animation = 'aparecerCorazon 1s ease-out forwards';
+                    document.body.appendChild(corazon);
+                    
+                    setTimeout(() => corazon.remove(), 1000);
+                }, i * 30);
+            }
+            
+            if (navigator.vibrate) navigator.vibrate(30);
+        }
+
+        // Mini explosión para fotos
+        function crearMiniExplosion(event) {
+            const x = event.clientX || event.touches?.[0]?.clientX || window.innerWidth / 2;
+            const y = event.clientY || event.touches?.[0]?.clientY || window.innerHeight / 2;
+            
+            for (let i = 0; i < 6; i++) {
+                const corazon = document.createElement('div');
+                corazon.innerHTML = ['💗', '💖', '💕'][Math.floor(Math.random() * 3)];
+                corazon.style.position = 'fixed';
+                corazon.style.left = (x + (Math.random() - 0.5) * 100) + 'px';
+                corazon.style.top = (y + (Math.random() - 0.5) * 100) + 'px';
+                corazon.style.fontSize = '1.5rem';
+                corazon.style.pointerEvents = 'none';
+                corazon.style.zIndex = '9999';
+                corazon.style.animation = 'aparecerCorazon 0.8s ease-out forwards';
+                document.body.appendChild(corazon);
+                
+                setTimeout(() => corazon.remove(), 800);
+            }
+        }
+
+        // Crear corazones al tocar mensaje
+        function crearCorazones() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const corazon = document.createElement('div');
+                    corazon.innerHTML = '💗';
+                    corazon.style.position = 'fixed';
+                    corazon.style.left = Math.random() * 100 + '%';
+                    corazon.style.top = Math.random() * 100 + '%';
+                    corazon.style.fontSize = '2rem';
+                    corazon.style.pointerEvents = 'none';
+                    corazon.style.zIndex = '9999';
+                    corazon.style.animation = 'aparecerCorazon 1s ease-out forwards';
+                    document.body.appendChild(corazon);
+                    
+                    setTimeout(() => corazon.remove(), 1000);
+                }, i * 100);
+            }
+            
+            if (navigator.vibrate) navigator.vibrate(20);
+        }
+
+        // ===== CONTROL DE MÚSICA =====
+        function toggleMusica() {
+            if (musicaActiva) {
+                audio.pause();
+                btnMusica.classList.remove('activo');
+                btnMusica.innerHTML = '🎵';
+            } else {
+                audio.play()
+                    .then(() => {
+                        btnMusica.classList.add('activo');
+                        btnMusica.innerHTML = '🎶';
+                    })
+                    .catch(e => {
+                        console.log('Esperando interacción del usuario');
+                        alert('Toca el botón de nuevo para activar la música 🎵');
+                    });
+            }
+            musicaActiva = !musicaActiva;
+        }
+
+        // ===== ANIMACIONES ADICIONALES =====
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes aparecerCorazon {
+                0% { transform: scale(0) rotate(0deg); opacity: 1; }
+                100% { transform: scale(2) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ===== INICIALIZAR =====
+        window.onload = function() {
+            generarFondo();
+            cargarFotos();
+            audio.volume = 0.3;
+            
+            // Prevenir zoom en doble tap
+            document.addEventListener('touchstart', (e) => {
+                if (e.touches.length > 1) e.preventDefault();
+            }, { passive: false });
+        };
+    </script>
+</body>
+</html>
